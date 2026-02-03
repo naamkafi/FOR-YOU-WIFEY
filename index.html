@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>FOR MY BABY AVANUUUU ❤️</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:'Segoe UI',sans-serif;
+  background:linear-gradient(135deg,#ff416c,#ff4b2b,#ff758f);
+  overflow:hidden;
+  color:#fff;
+}
+.section{display:none;height:100vh;padding:20px}
+.section.active{display:flex;justify-content:center;align-items:center}
+.box{
+  background:rgba(0,0,0,.55);
+  padding:32px;border-radius:35px;
+  max-width:900px;text-align:center;
+  box-shadow:0 30px 80px rgba(0,0,0,.6);
+  animation:pop .7s ease;
+}
+@keyframes pop{from{transform:scale(.7);opacity:0}to{transform:scale(1);opacity:1}}
+button{
+  margin:12px;padding:15px 42px;border:none;border-radius:50px;
+  background:linear-gradient(45deg,#ff1e56,#ff758f);
+  color:#fff;font-size:1.1em;cursor:pointer;
+  box-shadow:0 15px 40px rgba(0,0,0,.5)
+}
+button:hover{transform:scale(1.08)}
+img{
+  width:320px;border-radius:30px;margin:18px 0;
+  box-shadow:0 20px 50px rgba(0,0,0,.7)
+}
+.heart{
+  position:fixed;bottom:-40px;font-size:26px;
+  animation:float 6s linear infinite;opacity:.9
+}
+@keyframes float{from{transform:translateY(0)}to{transform:translateY(-120vh);opacity:0}}
+.kiss,.hug{
+  position:fixed;font-size:48px;
+  animation:boom 1.8s ease forwards
+}
+@keyframes boom{from{transform:scale(.4);opacity:0}to{transform:scale(1.8);opacity:0}}
+.fire{
+  position:fixed;font-size:34px;
+  animation:fire 2.3s ease forwards
+}
+@keyframes fire{from{transform:scale(.4)}to{transform:scale(3);opacity:0}}
+.shake{animation:shake .4s infinite}
+@keyframes shake{
+  0%{transform:translate(2px,2px)}
+  50%{transform:translate(-2px,-2px)}
+  100%{transform:translate(2px,2px)}
+}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div class="section active" id="p1">
+  <div class="box">
+    <h1>💌 Hey Avanuuuu Baby 💌</h1>
+    <p id="type"></p>
+    <button id="b1" style="display:none" onclick="go(2)">
+      Open Letter Slowly jaan 😌💖
+    </button>
+  </div>
+</div>
+
+<!-- PAGE 2 -->
+<div class="section" id="p2">
+  <div class="box">
+    <h1>⚠️ Warning My Love ⚠️</h1>
+    <p>
+      Is website me milega:<br><br>
+      💕 Unlimited pyaar<br>
+      😘 Cheesy lines<br>
+      🥹 Emotional moments<br>
+      😌 Ek ziddi ladki ke liye special world<br><br>
+      Dil sambhaal ke aage badhna ❤️
+    </p>
+    <button onclick="go(3)">Mujhe sab chahiye 😏➡️</button>
+  </div>
+</div>
+
+<!-- PAGE 3 PHOTOS -->
+<div class="section" id="p3">
+  <div class="box">
+    <h1>📸 Us. Always Us.</h1>
+    <img id="photo" src="photo1.jpg">
+    <p id="cap">Bas yahin se main haar gaya ❤️</p>
+    <div>
+      <button onclick="prev()">⬅️</button>
+      <button onclick="next()">➡️</button>
+    </div>
+    <button onclick="go(4)">Dil ki baatein 🥹</button>
+  </div>
+</div>
+
+<!-- PAGE 4 -->
+<div class="section" id="p4">
+  <div class="box">
+    <h1>💖 kem tu special chhe</h1>
+    <p>
+      tu maro jiv chhe prem suu eto tej sikhvadyu ne 😍<br><br>
+      Tu gusso kare chh pan sudhri to huu j jau chhu n🥹<br><br>
+      Tu mari freind bestfreind life partner wifey badhuuu j tu chhe❤️<br><br>
+      Are haan… mar baydi beta tu tu 5 yr ni thai gai yeayyy 😌🔥
+    </p>
+    <button onclick="kiss()">Kiss 😘</button>
+    <button onclick="hug()">Hug 🤗</button>
+    <button onclick="go(5)">Next 💖</button>
+  </div>
+</div>
+
+<!-- PAGE 5 FINAL -->
+<div class="section" id="p5">
+  <div class="box">
+    <h1>🎂 HAPPY BIRTHDAY MY LOVE 🎂</h1>
+    <p style="font-size:1.15em;line-height:1.7">
+      Happy Birthday darling baby cutu jaan Avanuuu beybeeeee ❤️<br><br>
+
+      Aaj ka din sirf birthday nahi hai,<br>
+      aaj woh din hai jab meri zindagi ko uska sabse pyaara reason mila 💖<br><br>
+
+      Tu meri aadat hai,<br>
+      meri sukoon hai,<br>
+      meri zidd bhi hai aur meri sabse badi khushi bhi 😌<br><br>
+
+      Is saal ke liye nahi,<br>
+      poori life ke liye main hoon tere saath — har smile, har aansu, har sapne me ❤️<br><br>
+
+      I promise, iss duniya me jitna pyaar ho sakta hai,<br>
+      usse zyada main sirf TUJHSE karunga 🫂💍<br><br>
+
+      I LOVE YOU SO MUCH AVANUUUU ❤️🔥
+    </p>
+  </div>
+</div>
+
+<script>
+const text=`ato bas nano evo prem tara mate baki hu to hayyy
+bs jode ayi n akhi raat hug kari n sui rau want to make you feel safe maru home.
+
+"I love you meri ziddi si, pyaari si wifey ❤️"`;
+let i=0;
+function type(){
+  if(i<text.length){typeEl.innerHTML+=text[i++];setTimeout(type,45)}
+  else b1.style.display="inline-block"
+}
+const typeEl=document.getElementById("type");type();
+
+function go(n){
+  document.querySelectorAll(".section").forEach(s=>s.classList.remove("active"));
+  document.getElementById("p"+n).classList.add("active");
+}
+
+const photos=[
+{src:"photo1.jpg",t:"Haaayyy baby ❤️"},
+{src:"photo2.jpg",t:"Smile = jaan 🥹"},
+{src:"photo3.jpg",t:"My wifey 😌"},
+{src:"photo4.jpg",t:"Home = you 🏠"},
+{src:"photo5.jpg",t:"Us forever 💍"}
+];
+let p=0;
+function show(){photo.src=photos[p].src;cap.innerText=photos[p].t}
+function next(){p=(p+1)%photos.length;show()}
+function prev(){p=(p-1+photos.length)%photos.length;show()}
+
+function kiss(){emoji("😘")}
+function hug(){emoji("🤗")}
+function emoji(e){
+  for(let i=0;i<10;i++){
+    const x=document.createElement("div");
+    x.className="kiss";x.innerText=e;
+    x.style.left=Math.random()*100+"vw";
+    x.style.top=Math.random()*100+"vh";
+    document.body.appendChild(x);
+    setTimeout(()=>x.remove(),1800)
+  }
+}
+
+setInterval(()=>{
+  const h=document.createElement("div");
+  h.className="heart";h.innerText="❤️";
+  h.style.left=Math.random()*100+"vw";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),6000)
+},280);
+</script>
+
+</body>
+</html>
